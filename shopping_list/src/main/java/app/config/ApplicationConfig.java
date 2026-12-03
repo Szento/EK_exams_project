@@ -39,7 +39,7 @@ public final class ApplicationConfig {
                 cors.addRule(rule -> {
                     rule.allowHost(
                         "http://localhost:5173",
-                        "https://timer.example.com"
+                        "https://mhessel.dk"
                     );
                 })
             );
