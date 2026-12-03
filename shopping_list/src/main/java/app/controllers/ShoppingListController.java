@@ -33,6 +33,7 @@ public class ShoppingListController {
                 .orElseThrow(() -> new APIException(404, "Shopping list with id " + id + " not found"));
         ctx.json(ShoppingListDTO.fromEntity(list));
     }
+
     public void create(Context ctx){
         ShoppingListDTO dto = ctx.bodyValidator(ShoppingListDTO.class)
                 .check(d -> d.name() != null && !d.name().isBlank(), "name is required")

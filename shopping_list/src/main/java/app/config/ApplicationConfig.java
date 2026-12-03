@@ -33,7 +33,20 @@ public final class ApplicationConfig {
             mapper.updateMapper(objectMapper -> objectMapper.registerModule(new JavaTimeModule())
                     .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS));
             config.jsonMapper(mapper);
+            
+            
+            config.bundledPlugins.enableCors(cors ->
+                cors.addRule(rule -> {
+                    rule.allowHost(
+                        "http://localhost:5173",
+                        "https://timer.example.com"
+                    );
+                })
+            );
+    
+            config.bundledPlugins.enableHttpAllowedMethodsOnRoutes();
         });
+
 
         app.exception(APIException.class, (e, ctx) ->{
             ctx.status(e.getCode());
