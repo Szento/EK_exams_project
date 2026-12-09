@@ -14,14 +14,23 @@ Content-Type: application/json
   "userId": 1
 }
 
-### Create with a missing name (expect 404)
+### Create list with a missing name (expect 404)
 POST http://localhost:8000/api/shoppinglists
 Content-Type: application/json
 
 {
-  "name": "utility",
+  "name": "",
   "overallPrice": 10,
-  "userId": 999
+  "userId": 1
+}
+
+### Create list with no price
+POST http://localhost:8000/api/shoppinglists
+Content-Type: application/json
+
+{
+  "name": "snacks,",
+  "userId": 1
 }
 
 ### Update a list
@@ -42,7 +51,7 @@ _________
 GET http://localhost:8000/api/food-waste/12
 
 ### Id is not a number (expect 400)
-GET http://localhost:8000/api/shoppinglist/abc
+GET http://localhost:8000/api/shoppinglists/abc
 
 ### Create with missing name (expect 400)
 POST http://localhost:8000/api/shoppinglist

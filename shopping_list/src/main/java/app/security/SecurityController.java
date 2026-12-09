@@ -11,7 +11,6 @@ import app.dto.UserDTO;
 import app.entities.Authenticator;
 import app.exceptions.APIException;
 import app.utils.Utils;
-import ch.qos.logback.core.util.COWArrayList;
 import dk.bugelhartmann.ITokenSecurity;
 import dk.bugelhartmann.TokenCreationException;
 import dk.bugelhartmann.TokenSecurity;

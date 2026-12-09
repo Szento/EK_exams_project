@@ -5,16 +5,20 @@ import app.config.ApplicationConfig;
 import app.config.HibernateConfig;
 import app.controllers.FoodWasteController;
 import app.controllers.ShoppingListController;
+import app.dao.SecurityDAO;
 import app.dao.ShoppingListDAO;
 import app.dao.ShoppingListDAOImpl;
 import app.dao.UserDAO;
 import app.dao.UserDAOImpl;
+import app.dto.RegisterDTO;
 import app.dto.ShoppingListDTO;
 import app.entities.ShoppingList;
 import app.entities.User;
+import app.security.SecurityController;
 import app.services.SallingService;
 import io.javalin.Javalin;
 import io.restassured.RestAssured;
+import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.http.ContentType;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
@@ -41,9 +45,10 @@ public class ShoppingListRoutesTest {
 
         FoodWasteController foodWasteController = new FoodWasteController(new SallingService("test-key", new APIReader()));
         ShoppingListController shoppingListController = new ShoppingListController(shoppingListDAO, userDAO);
-        Routes routes = new Routes(foodWasteController, shoppingListController);
+        SecurityController securityController = new SecurityController(new SecurityDAO());
+        Routes routes = new Routes(foodWasteController, shoppingListController, securityController);
 
-        app = ApplicationConfig.createServer(routes.getRoutes());
+        app = ApplicationConfig.createServer(routes.getRoutes(), securityController);
         app.start(7777);
 
         RestAssured.baseURI = "http://localhost";
@@ -53,6 +58,7 @@ public class ShoppingListRoutesTest {
 
     @AfterAll
     static void tearDownAll(){
+        RestAssured.reset();
         app.stop();
     }
 
@@ -72,6 +78,33 @@ public class ShoppingListRoutesTest {
                 .email("tester@test.dk")
                 .phoneNumber("12345678")
                 .build());
+
+        // Register a login user and get a token, the shoppinglist routes need USER or ADMIN
+        String token = given().
+                contentType(ContentType.JSON).
+                body(new RegisterDTO("loginTester", "test123", "Login", "Tester", "login@test.dk", "12345678", "Lyngby")).
+        when().
+                post("/auth/register").
+        then().
+                statusCode(201).
+                extract().path("token");
+
+        // Every request in the tests now sends: Authorization: Bearer <token>
+        RestAssured.requestSpecification = new RequestSpecBuilder()
+                .addHeader("Authorization", "Bearer " + token)
+                .build();
+    }
+
+    @Test
+    @DisplayName("Given no token, when i get /shoppinglists, then i get status 401")
+    void getAllWithoutTokenReturns401(){
+        RestAssured.requestSpecification = null;   // removes the token for this test
+
+        when().
+                get("/shoppinglists").
+        then().
+                statusCode(401)
+                .body("status", equalTo(401));
     }
 
     @Test

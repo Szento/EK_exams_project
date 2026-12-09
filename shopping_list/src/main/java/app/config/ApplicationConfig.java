@@ -24,13 +24,6 @@ public final class ApplicationConfig {
             config.router.contextPath = "/api";
             config.router.apiBuilder(endpointGroup);
 
-            //CORS, lets the React app (on another port) call this API
-            config.bundledPlugins.enableCors(cors ->{
-                cors.addRule(rule ->{
-                    rule.allowHost("http://localhost:5173");
-                });
-            });
-
             config.requestLogger.http((ctx, ms) ->{
                 logger.info("{} {} -> {} ({} ms)", ctx.method(), ctx.path(), ctx.status().getCode(), ms );
             });
@@ -43,6 +36,18 @@ public final class ApplicationConfig {
             mapper.updateMapper(objectMapper -> objectMapper.registerModule(new JavaTimeModule())
                     .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS));
             config.jsonMapper(mapper);
+            
+            
+            config.bundledPlugins.enableCors(cors ->
+                cors.addRule(rule -> {
+                    rule.allowHost(
+                        "http://localhost:5173",
+                        "https://mhessel.dk"
+                    );
+                })
+            );
+    
+            config.bundledPlugins.enableHttpAllowedMethodsOnRoutes();
         });
 
         app.beforeMatched(securityController::authenticate);

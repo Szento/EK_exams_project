@@ -21,10 +21,14 @@ jobs:
           java-version: '26'
           distribution: 'temurin'
       -
+              -
         name: Create config.properties for tests
         run: |
           mkdir -p src/test/resources
           echo "FWAPI_KEY=${{ secrets.FWAPI_KEY }}" > src/test/resources/config.properties
+          echo "ISSUER=ShoppingListAPI" >> src/test/resources/config.properties
+          echo "TOKEN_EXPIRE_TIME=1800000" >> src/test/resources/config.properties
+          echo "SECRET_KEY=test-secret-key-only-used-in-github-actions-tests" >> src/test/resources/config.properties
       -
         name: Build with Maven
         run: mvn --batch-mode --update-snapshots package
