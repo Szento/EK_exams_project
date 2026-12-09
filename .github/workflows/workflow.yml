@@ -21,7 +21,6 @@ jobs:
           java-version: '26'
           distribution: 'temurin'
       -
-              -
         name: Create config.properties for tests
         run: |
           mkdir -p src/test/resources
