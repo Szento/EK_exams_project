@@ -1,6 +1,8 @@
 package app.config;
 
 import app.exceptions.APIException;
+import app.security.SecurityController;
+
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import io.javalin.Javalin;
@@ -17,10 +19,18 @@ public final class ApplicationConfig {
     private ApplicationConfig() {
     }
 
-    public static Javalin createServer(EndpointGroup endpointGroup) {
+    public static Javalin createServer(EndpointGroup endpointGroup, SecurityController securityController) {
         Javalin app = Javalin.create(config -> {
             config.router.contextPath = "/api";
             config.router.apiBuilder(endpointGroup);
+
+            //CORS, lets the React app (on another port) call this API
+            config.bundledPlugins.enableCors(cors ->{
+                cors.addRule(rule ->{
+                    rule.allowHost("http://localhost:5173");
+                });
+            });
+
             config.requestLogger.http((ctx, ms) ->{
                 logger.info("{} {} -> {} ({} ms)", ctx.method(), ctx.path(), ctx.status().getCode(), ms );
             });
@@ -34,6 +44,10 @@ public final class ApplicationConfig {
                     .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS));
             config.jsonMapper(mapper);
         });
+
+        app.beforeMatched(securityController::authenticate);
+        app.beforeMatched(securityController::authorize);
+
 
         app.exception(APIException.class, (e, ctx) ->{
             ctx.status(e.getCode());

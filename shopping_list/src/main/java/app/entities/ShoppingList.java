@@ -10,20 +10,25 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-@Entity 
-@Table (name = "shoppingList")
-@Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder 
-public class ShoppingList{
-    @Id @GeneratedValue (strategy = GenerationType.IDENTITY)
+@Entity
+@Table(name = "shoppingList")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class ShoppingList {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String name;
     private double overallPrice;
 
     @ManyToOne
-    @JoinColumn (name = "user_id")
+    @JoinColumn(name = "user_id")
     private User user;
 
-    @OneToMany (mappedBy = "shoppingList", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "shoppingList", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
     private List<ItemInList> items = new ArrayList<>();
 }

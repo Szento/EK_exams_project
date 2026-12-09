@@ -1,7 +1,5 @@
 package app.entities;
 
-
-
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -12,10 +10,15 @@ import lombok.Setter;
 import java.time.LocalDate;
 
 @Entity
-@Table (name = "item_in_list", uniqueConstraints = @UniqueConstraint(columnNames = {"shopping_list_id", "product_id"}))
-@Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder 
-public class ItemInList{
-    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+@Table(name = "item_in_list", uniqueConstraints = @UniqueConstraint(columnNames = { "shopping_list_id", "product_id" }))
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class ItemInList {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String notes;
     private String imagePath;
@@ -31,5 +34,4 @@ public class ItemInList{
     @JoinColumn(name = "product_id")
     private Product product;
 
-    
 }

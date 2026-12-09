@@ -1,7 +1,5 @@
 package app.dao;
 
-import app.entities.User;
-
 import java.util.List;
 import java.util.Optional;
 

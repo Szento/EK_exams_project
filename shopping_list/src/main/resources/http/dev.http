@@ -71,3 +71,50 @@ Content-Type: application/json
   "name": "",
   "overallPrice": 50
 }
+
+### Register a new user
+POST http://localhost:8000/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "Szento",
+  "password": "test123",
+  "firstName": "Marco",
+  "lastName": "Test",
+  "email": "Marcohessel@",
+  "phoneNumber": "12345678",
+  "city": "Lyngby"
+}
+
+### Login as created user
+POST http://localhost:8000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "marco@test.dk",
+  "password": "test123"
+}
+
+> {% client.global.set("token", response.body.token); %}
+
+### Shoppinglists WITHOUT token (expect 401)
+GET http://localhost:8000/api/shoppinglists
+
+### Shoppinglists WITH token (expect 200)
+GET http://localhost:8000/api/shoppinglists
+Authorization: Bearer {{token}}
+
+### Login as admin (use ADMIN_EMAIL / ADMIN_PASSWORD from config.properties)
+POST http://localhost:8000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "Tester@tester.dk",
+  "password": "test"
+}
+
+> {% client.global.set("token", response.body.token); %}
+
+### Who am I (expect 200 with roles)
+GET http://localhost:8000/api/auth/me
+Authorization: Bearer {{token}}

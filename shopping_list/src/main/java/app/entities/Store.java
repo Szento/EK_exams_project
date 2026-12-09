@@ -11,10 +11,15 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table (name = "store")
-@Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
-public class Store{
-    @Id @GeneratedValue (strategy = GenerationType.IDENTITY)
+@Table(name = "store")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class Store {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String name;
 
@@ -22,7 +27,7 @@ public class Store{
     @Builder.Default
     private List<Product> product = new ArrayList<>();
 
-    @OneToMany (mappedBy = "store", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "store", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
     private List<Offers> weeklyOffers = new ArrayList<>();
 }

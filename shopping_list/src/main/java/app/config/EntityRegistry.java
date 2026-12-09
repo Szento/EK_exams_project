@@ -5,7 +5,8 @@ import org.hibernate.cfg.Configuration;
 
 final class EntityRegistry {
 
-    private EntityRegistry() {}
+    private EntityRegistry() {
+    }
 
     static void registerEntities(Configuration configuration) {
         configuration.addAnnotatedClass(Authenticator.class);
@@ -15,6 +16,7 @@ final class EntityRegistry {
         configuration.addAnnotatedClass(ShoppingList.class);
         configuration.addAnnotatedClass(Store.class);
         configuration.addAnnotatedClass(User.class);
+        configuration.addAnnotatedClass(Role.class);
         // TODO: Add more entities here...
     }
 }
